@@ -1,0 +1,88 @@
+﻿@model PriceCompareMVC.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Searching...";
+}
+
+<div class="container mt-5 text-center">
+    <h2>Searching for "@Model.SearchModel.ProductQuery" in @Model.SearchModel.Country</h2>
+
+    <div class="mt-4" id="statusContainer">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+        <h4 class="mt-3" id="statusText">Starting search...</h4>
+        <p class="text-muted">This may take a minute or two while we search multiple retailers.</p>
+    </div>
+
+    <div class="progress mt-4" style="height: 20px;">
+        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+             style="width: 0%"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const productQuery = '@Model.SearchModel.ProductQuery';
+        const country = '@Model.SearchModel.Country';
+        let progress = 0;
+        let pollCount = 0;
+        const maxPolls = 180; // 6 minutes max
+
+        function checkStatus() {
+            pollCount++;
+
+            fetch(`/PriceCompare/GetSearchResult`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Status response:", data); // Add this for debugging
+
+                    if (data.status === 'completed') {
+                        // Use the redirect URL from the response
+                        if (data.redirectUrl) {
+                            window.location.href = data.redirectUrl;
+                        } else {
+                            // Fallback if no redirect URL
+                            window.location.href = '/PriceCompare';
+                        }
+                    } else if (data.status === 'error') {
+                        document.getElementById('statusContainer').innerHTML = `
+                                    <div class="alert alert-danger">
+                                        <h4>Search Failed</h4>
+                                        <p>${data.message || 'An error occurred'}</p>
+                                        <a href="/PriceCompare" class="btn btn-primary mt-3">Try Again</a>
+                                    </div>
+                                `;
+                        document.getElementById('progressBar').style.width = '0%';
+                    } else {
+                        // Still searching - update progress
+                        document.getElementById('statusText').innerText = 'Searching retailers...';
+                        progress = Math.min(progress + 5, 90);
+                        document.getElementById('progressBar').style.width = progress + '%';
+
+                        if (pollCount < maxPolls) {
+                            setTimeout(checkStatus, 2000);
+                        } else {
+                            document.getElementById('statusContainer').innerHTML = `
+                                        <div class="alert alert-warning">
+                                            <h4>Search Taking Longer Than Expected</h4>
+                                            <p>The search is taking more than 6 minutes. You can wait longer or try again.</p>
+                                            <a href="/PriceCompare" class="btn btn-primary mt-3">Back to Search</a>
+                                            <button onclick="location.reload()" class="btn btn-secondary mt-3 ml-2">Check Again</button>
+                                        </div>
+                                    `;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking status:', error);
+                    if (pollCount < maxPolls) {
+                        setTimeout(checkStatus, 2000);
+                    }
+                });
+        }
+
+        // Start checking after 1 second
+        setTimeout(checkStatus, 1000);
+    </script>
+}

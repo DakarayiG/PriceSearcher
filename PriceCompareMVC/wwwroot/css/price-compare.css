@@ -1,0 +1,590 @@
+﻿/* ===== Global Styles ===== */
+:root {
+    --primary-gradient-start: #667eea;
+    --primary-gradient-end: #764ba2;
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --dark-color: #343a40;
+    --light-bg: #f8f9fa;
+    --border-radius: 10px;
+    --box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --box-shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: #f4f7fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Search Card ===== */
+.search-card {
+    background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-card h2 {
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+}
+
+    .search-card h2 i {
+        margin-right: 10px;
+    }
+
+.search-card .form-control {
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+    .search-card .form-control:focus {
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        transform: scale(1.02);
+    }
+
+.search-card .btn-light {
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    width: 100%;
+}
+
+    .search-card .btn-light:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        background-color: white;
+    }
+
+/* ===== Stat Cards ===== */
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+    animation: fadeIn 0.5s ease-out;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--box-shadow-hover);
+    }
+
+    .stat-card:nth-child(1) {
+        border-bottom-color: var(--primary-color);
+    }
+
+    .stat-card:nth-child(2) {
+        border-bottom-color: var(--success-color);
+    }
+
+    .stat-card:nth-child(3) {
+        border-bottom-color: var(--info-color);
+    }
+
+    .stat-card:nth-child(4) {
+        border-bottom-color: var(--warning-color);
+    }
+
+    .stat-card h5 {
+        color: #6c757d;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-card h2, .stat-card h4 {
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .stat-card h2 {
+        font-size: 2.5rem;
+    }
+
+    .stat-card h4 {
+        font-size: 1.5rem;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Result Stats Bar ===== */
+.result-stats {
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--primary-color);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.result-stats h5 {
+    margin-bottom: 0.25rem;
+    color: var(--dark-color);
+}
+
+.result-stats .text-muted {
+    font-size: 0.85rem;
+}
+
+/* ===== Sort Buttons ===== */
+.sort-button {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 20px !important;
+    padding: 0.4rem 1.2rem !important;
+    font-size: 0.9rem !important;
+    transition: var(--transition);
+    border: 2px solid transparent !important;
+}
+
+    .sort-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+.active-sort {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* ===== Product Cards ===== */
+.product-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--box-shadow);
+    border-left: 5px solid var(--primary-color);
+    transition: var(--transition);
+    animation: fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger animation for product cards */
+.product-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.product-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.product-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.product-card:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.product-card:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.product-card:nth-child(6) {
+    animation-delay: 0.35s;
+}
+
+.product-card:nth-child(7) {
+    animation-delay: 0.4s;
+}
+
+.product-card:nth-child(8) {
+    animation-delay: 0.45s;
+}
+
+.product-card:nth-child(9) {
+    animation-delay: 0.5s;
+}
+
+.product-card:nth-child(10) {
+    animation-delay: 0.55s;
+}
+/* Continue pattern for all 50 cards... */
+
+.product-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: var(--box-shadow-hover);
+    border-left-color: var(--secondary-color);
+}
+
+.product-card h5 {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.price-tag {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--success-color);
+    line-height: 1.2;
+}
+
+    .price-tag small {
+        font-size: 0.9rem;
+        font-weight: normal;
+        color: #6c757d;
+    }
+
+/* ===== Badges ===== */
+.website-badge {
+    background: var(--dark-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.confidence-badge {
+    background: var(--info-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+    border: none;
+    border-radius: 25px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+.btn-sm {
+    border-radius: 20px;
+}
+
+/* ===== Welcome Section ===== */
+.welcome-section {
+    text-align: center;
+    margin-top: 3rem;
+    animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.welcome-section i.fa-globe {
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.welcome-section h3 {
+    color: var(--dark-color);
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+.welcome-section .text-muted {
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+.feature-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    height: 100%;
+    border-bottom: 3px solid transparent;
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--box-shadow-hover);
+    }
+
+    .feature-card:nth-child(1):hover {
+        border-bottom-color: var(--primary-color);
+    }
+
+    .feature-card:nth-child(2):hover {
+        border-bottom-color: var(--success-color);
+    }
+
+    .feature-card:nth-child(3):hover {
+        border-bottom-color: var(--warning-color);
+    }
+
+    .feature-card i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+        .feature-card i.fa-search {
+            color: var(--primary-color);
+        }
+
+        .feature-card i.fa-chart-line {
+            color: var(--success-color);
+        }
+
+        .feature-card i.fa-filter {
+            color: var(--warning-color);
+        }
+
+    .feature-card h5 {
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--dark-color);
+    }
+
+    .feature-card p {
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+
+/* ===== Alerts ===== */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+    padding: 1rem 1.5rem;
+    animation: shake 0.5s ease-out;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20%, 60% {
+        transform: translateX(-5px);
+    }
+
+    40%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* ===== Search Strategies Card ===== */
+.strategies-card {
+    margin-top: 2rem;
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    animation: fadeIn 0.5s ease-out;
+}
+
+    .strategies-card .card-header {
+        background: var(--info-color);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-bottom: none;
+    }
+
+        .strategies-card .card-header i {
+            margin-right: 0.5rem;
+        }
+
+    .strategies-card .list-group-item {
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+    }
+
+        .strategies-card .list-group-item:last-child {
+            border-bottom: none;
+        }
+
+        .strategies-card .list-group-item:hover {
+            background-color: #f8f9fa;
+        }
+
+/* ===== Loading State ===== */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .search-card {
+        padding: 1.5rem;
+    }
+
+        .search-card h2 {
+            font-size: 1.5rem;
+        }
+
+    .stat-card {
+        text-align: center;
+    }
+
+        .stat-card h2 {
+            font-size: 2rem;
+        }
+
+    .product-card {
+        text-align: center;
+    }
+
+    .price-tag {
+        font-size: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .sort-button {
+        margin-right: 0;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .search-card .btn-light {
+        margin-top: 0.5rem;
+    }
+
+    .result-stats {
+        text-align: center;
+    }
+
+        .result-stats .text-right {
+            text-align: center !important;
+            margin-top: 1rem;
+        }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    .search-card,
+    .btn,
+    .sort-button,
+    .strategies-card {
+        display: none !important;
+    }
+
+    .product-card {
+        break-inside: avoid;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+
+    .price-tag {
+        color: black;
+    }
+}

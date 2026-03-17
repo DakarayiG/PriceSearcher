@@ -1,0 +1,300 @@
+﻿@model PriceCompareMVC.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Price Comparison Dashboard";
+}
+
+<!-- Link to external CSS -->
+<link rel="stylesheet" href="~/css/price-compare.css" />
+
+<div class="container mt-4">
+    <!-- Search Card -->
+    <div class="search-card">
+        <h2><i class="fas fa-search"></i> Find Products Anywhere in the World</h2>
+
+        <form asp-action="StartSearch" method="post">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label asp-for="SearchModel.ProductQuery" class="control-label">Product</label>
+                        <input asp-for="SearchModel.ProductQuery" class="form-control form-control-lg"
+                               placeholder="e.g., iPhone 15, Nike Air Max, Samsung TV" />
+                        <span asp-validation-for="SearchModel.ProductQuery" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="SearchModel.Country" class="control-label">Country</label>
+                        <input asp-for="SearchModel.Country" class="form-control form-control-lg"
+                               placeholder="e.g., South Africa, USA, UK" />
+                        <span asp-validation-for="SearchModel.Country" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-light btn-lg btn-block">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> @ViewBag.ErrorMessage
+        </div>
+    }
+
+    @if (Model.Result?.Success == true && Model.DisplayProducts.Any())
+    {
+        <!-- Stats Dashboard -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h5>Total Found</h5>
+                    <h2 class="text-primary">@Model.Result.TotalFound</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h5>Displaying</h5>
+                    <h2 class="text-success">@Model.DisplayProducts.Count</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h5>Country</h5>
+                    <h4>@Model.Result.Country?.FullName</h4>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <h5>Currency</h5>
+                    <h4>@Model.Result.Country?.Currency</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Info and Sort Controls -->
+        <div class="result-stats">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5>
+                        <i class="fas fa-info-circle"></i>
+                        Results for "@Model.Result.Query" in @Model.Result.Country?.FullName
+                    </h5>
+                    <small class="text-muted">
+                        <i class="far fa-clock"></i> @Model.Result.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")
+                    </small>
+                </div>
+                <div class="col-md-6 text-right">
+                    <form asp-action="Sort" method="post" id="sortForm">
+                        <input type="hidden" asp-for="SearchModel.ProductQuery" />
+                        <input type="hidden" asp-for="SearchModel.Country" />
+                        <input type="hidden" asp-for="SearchModel.ResultsToShow" />
+                        <input type="hidden" name="sortOrder" id="sortOrder" value="@Model.SortOrder" />
+
+                        <div class="btn-group flex-wrap" role="group">
+                            <button type="submit" name="sortOrder" value="price_asc"
+                                    class="btn btn-outline-primary sort-button @(Model.SortOrder == "price_asc" ? "active-sort" : "")">
+                                <i class="fas fa-sort-amount-up"></i> Price: Low to High
+                            </button>
+                            <button type="submit" name="sortOrder" value="price_desc"
+                                    class="btn btn-outline-primary sort-button @(Model.SortOrder == "price_desc" ? "active-sort" : "")">
+                                <i class="fas fa-sort-amount-down"></i> Price: High to Low
+                            </button>
+                            <button type="submit" name="sortOrder" value="name_asc"
+                                    class="btn btn-outline-primary sort-button @(Model.SortOrder == "name_asc" ? "active-sort" : "")">
+                                <i class="fas fa-sort-alpha-up"></i> Name
+                            </button>
+                            <button type="submit" name="sortOrder" value="confidence_desc"
+                                    class="btn btn-outline-primary sort-button @(Model.SortOrder == "confidence_desc" ? "active-sort" : "")">
+                                <i class="fas fa-star"></i> Best Match
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <h4 class="mb-3">
+            <i class="fas fa-tag"></i> Top 50 Cheapest Products
+            <small class="text-muted">(sorted by @GetSortDescription(Model.SortOrder))</small>
+        </h4>
+
+        @foreach (var product in Model.DisplayProducts)
+        {
+            <div class="product-card">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5>@product.ProductName</h5>
+                        <p class="mb-2">
+                            <span class="website-badge">
+                                <i class="fas fa-store"></i> @product.Website
+                            </span>
+                            <span class="confidence-badge ml-2">
+                                <i class="fas fa-check-circle"></i> @product.MatchConfidence% match
+                            </span>
+                        </p>
+                        <p class="text-muted small mb-0">
+                            <i class="fas fa-info-circle"></i> @product.MatchReason
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <div class="price-tag">
+                            @product.Currency @product.Price.ToString("0.00")
+                            <small class="d-block">@product.OriginalPriceText</small>
+                        </div>
+                        <div class="mt-2">
+                            <a href="@product.Link" target="_blank" class="btn btn-primary btn-sm">
+                                <i class="fas fa-external-link-alt"></i> View Product
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Search Strategies (Hidden but available for debugging) -->
+        @if (Model.Result.SearchStrategies != null && Model.Result.SearchStrategies.Any())
+        {
+            <div class="strategies-card">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i> Search Strategies Used
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var strategy in Model.Result.SearchStrategies)
+                        {
+                            <li class="list-group-item">
+                                <i class="fas fa-search text-muted mr-2"></i> @strategy
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    }
+    else if (Model.Result != null)
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            No products found for "@Model.SearchModel.ProductQuery" in @Model.SearchModel.Country.
+            Try a different search term or check your spelling.
+        </div>
+    }
+    else
+    {
+        <!-- Welcome Message -->
+        <div class="welcome-section">
+            <i class="fas fa-globe"></i>
+            <h3>Welcome to Global Price Compare</h3>
+            <p class="text-muted">Search for any product in any country to find the best prices</p>
+
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-search"></i>
+                        <h5>Search Anything</h5>
+                        <p>Enter any product and country to start comparing prices instantly</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h5>Compare Prices</h5>
+                        <p>View up to 50 cheapest options from various online stores</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-filter"></i>
+                        <h5>Sort & Filter</h5>
+                        <p>Organize results by price, name, or best match with one click</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Pro Tip:</strong> Each search displays 50 products, maximizing your API usage!
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetSortDescription(string sortOrder)
+    {
+        return sortOrder switch
+        {
+            "price_desc" => "highest price first",
+            "name_asc" => "product name",
+            "confidence_desc" => "best match",
+            _ => "lowest price first"
+        };
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Add loading state to search button
+        document.querySelector('form[asp-action="Search"]').addEventListener('submit', function() {
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="loading"></span> Searching...';
+            btn.disabled = true;
+        });
+
+        // Highlight active sort button
+        document.querySelectorAll('.sort-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const sortForm = document.getElementById('sortForm');
+                const loadingIndicator = document.createElement('span');
+                loadingIndicator.className = 'loading ml-2';
+                this.appendChild(loadingIndicator);
+            });
+        });
+
+        // Animate numbers in stat cards
+        function animateNumbers() {
+            document.querySelectorAll('.stat-card h2, .stat-card h4').forEach(el => {
+                const value = el.innerText;
+                if (!isNaN(parseFloat(value))) {
+                    el.innerText = '0';
+                    animateValue(el, 0, parseFloat(value), 1000);
+                }
+            });
+        }
+
+        function animateValue(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 10);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    element.innerText = Math.floor(end).toString();
+                    clearInterval(timer);
+                } else {
+                    element.innerText = Math.floor(current).toString();
+                }
+            }, 10);
+        }
+
+        // Run animations when results load
+        if (document.querySelector('.stat-card')) {
+            setTimeout(animateNumbers, 100);
+        }
+    </script>
+}
