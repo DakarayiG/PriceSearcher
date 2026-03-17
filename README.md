@@ -82,12 +82,12 @@ A sophisticated Node.js backend service that discovers, extracts, and compares p
 ## 📸 Video walk through
 
 ### **UI**
-(https://github.com/user-attachments/assets/e09c6c2c-6180-4711-9ffc-a19a290d2b40)
+(https://github.com/user-attachments/assets/d34e987d-7287-47b5-bee7-387e87e0dadb)
 *Pre search UI* 
 
 
 ### **Search result dashboard**
-(https://github.com/user-attachments/assets/f115e1e8-2e5e-42aa-8d6a-c0562fe4f1b9)
+(https://github.com/user-attachments/assets/cc97729f-c90c-416b-bc67-18af4c00464a)
 *Results* 
 
 ---
